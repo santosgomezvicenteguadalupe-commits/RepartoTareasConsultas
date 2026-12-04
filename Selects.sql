@@ -1,0 +1,11 @@
+-- ESTA CONSULTA SACA LOS USUARIOS, LAS FILAS Y SUS RESPECTIVOS ID SI TIENEN UNA TAREA EL DIA DE HOY.
+SELECT tareas.idTarea, nombreTarea, personas.idPersona, nombrePersona
+FROM reparto INNER JOIN tareas ON reparto.idTarea = tareas.idTarea
+INNER JOIN personas ON reparto.idPersona = personas.idPersona
+WHERE fecha=CURRENT_DATE();
+
+-- ESTA CONSULTA SACA LA TAREAS DE UN USUARIO CONCRETO EN UNA FECHA CONCRETA.
+SELECT tareas.idTarea, nombreTarea
+FROM reparto INNER JOIN tareas ON reparto.idTarea = tareas.idTarea
+INNER JOIN personas ON reparto.idPersona = personas.idPersona
+WHERE fecha='2026-12-03' AND personas.nombrePersona='Juanjo';
