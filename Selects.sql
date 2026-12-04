@@ -18,3 +18,9 @@ SELECT tareas.idTarea, nombreTarea
 FROM reparto INNER JOIN tareas ON reparto.idTarea = tareas.idTarea
 INNER JOIN personas ON reparto.idPersona = personas.idPersona
 WHERE fecha='2026-12-03' AND personas.nombrePersona='Juanjo';
+
+-- ESTA CONSULTA SACA LA PERSONA A LA QUE LE TOCA UNA TAREA EN UNA FECHA EN CONCRETO.
+SELECT personas.idPersona, nombrePersona
+FROM reparto INNER JOIN tareas ON reparto.idTarea = tareas.idTarea
+INNER JOIN personas ON reparto.idPersona = personas.idPersona
+WHERE fecha='2026-12-03' AND tareas.nombreTarea='Fregar platos';
